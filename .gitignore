@@ -7,3 +7,6 @@ dist
 Backend/backups
 *.tsbuildinfo
 Frontend_original_backup.zip
+.DS_Store
+# The frontend team's original git history (remote 25-mokshi/UDYAM-R), kept locally only.
+.frontend-team-git/

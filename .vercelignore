@@ -15,3 +15,5 @@ Backend/coverage
 *.zip
 *.tsbuildinfo
 .claude
+.frontend-team-git
+.DS_Store
