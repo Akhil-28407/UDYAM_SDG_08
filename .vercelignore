@@ -1,0 +1,17 @@
+# Never upload local secrets, dependencies, build output or backups — Vercel installs and builds itself.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+node_modules
+Backend/node_modules
+Frontend/node_modules
+Backend/dist
+Frontend/dist
+Backend/backups
+Backend/coverage
+*.zip
+*.tsbuildinfo
+.claude

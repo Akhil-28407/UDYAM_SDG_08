@@ -1,0 +1,43 @@
+# Local/demo stack: MongoDB + API + web. Production must use an institution-approved host with HTTPS,
+# a strong JWT_SECRET, SMTP credentials and scheduled backups (see docs/deployment-runbook.md).
+services:
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      retries: 5
+
+  api:
+    build: ./Backend
+    restart: unless-stopped
+    depends_on:
+      mongo: { condition: service_healthy }
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/udyam
+      MIGRATE_ON_START: "true"
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (e.g. openssl rand -hex 32)}
+      CORS_ORIGINS: ${APP_URL:-http://localhost:8080}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@udyam.test}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-UDYAM <no-reply@udyam.local>}
+      PREVIEW_LOGIN: "false"
+      TRUST_PROXY: "true"
+      # Plain-HTTP local demo only. Remove (defaults to secure cookies) once served over HTTPS.
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+
+  web:
+    build: ./Frontend
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["8080:80"]
+
+volumes:
+  mongo-data:

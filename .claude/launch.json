@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "udyam-api", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "Backend", "run", "dev"], "port": 4000 },
+    { "name": "udyam-web", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "Frontend", "run", "dev"], "port": 5173 }
+  ]
+}

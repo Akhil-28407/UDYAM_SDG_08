@@ -1,0 +1,13 @@
+{
+  "name": "udyam",
+  "private": true,
+  "description": "UDYAM — Skills-to-Portfolio and Client Delivery Platform (Vercel deployment root: React SPA + NestJS API function).",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "install:all": "npm ci --prefix Backend && npm ci --prefix Frontend",
+    "build": "npm run build --prefix Backend && npm run build --prefix Frontend",
+    "test": "npm test --prefix Backend && npm run test:e2e --prefix Backend",
+    "seed": "npm run seed --prefix Backend",
+    "migrate": "npm run migrate --prefix Backend"
+  }
+}
